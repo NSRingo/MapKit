@@ -1,5 +1,5 @@
-import { defineConfig } from "@iringo/arguments-builder";
-import { argsFull } from "./arguments-builder.full.config";
+import { defineConfig } from "@nsnanocat/arguments-builder";
+import { argsFull } from "./arguments-builder.full.config.ts";
 
 export default defineConfig({
 	output: {
@@ -21,7 +21,7 @@ export default defineConfig({
 				template: "./template/stash.dev.handlebars",
 			},
 		],
-		boxjsSettings: {
+		boxjs: {
 			path: "./dist/iRingo.MapKit.dev.boxjs.json",
 			scope: "@iRingo.MapKit.Settings",
 		},

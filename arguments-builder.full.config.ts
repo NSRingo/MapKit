@@ -1,9 +1,8 @@
-import { type ArgumentItem, defineConfig } from "@iringo/arguments-builder";
+import { type ArgumentItem, defineConfig } from "@nsnanocat/arguments-builder";
 export const output = {
 	surge: {
 		path: "./dist/iRingo.MapKit.sgmodule",
 		transformEgern: {
-			enable: true,
 			path: "./dist/iRingo.MapKit.yaml",
 		},
 	},
@@ -20,8 +19,7 @@ export const output = {
 			template: "./template/stash.handlebars",
 		},
 	],
-	dts: { isExported: true, path: "./src/types.d.ts" },
-	boxjsSettings: {
+	boxjs: {
 		path: "./template/boxjs.settings.json",
 		scope: "@iRingo.MapKit.Settings",
 	},
@@ -215,7 +213,7 @@ const storage: ArgumentItem = {
 	name: "[储存] 配置类型",
 	defaultValue: "Argument",
 	type: "string",
-	exclude: ["boxjs"],
+	exclude: ["boxjs", "preferences"],
 	options: [
 		{ key: "Argument", label: "优先使用模块参数，缺少的设置由 PersistentStore (BoxJS) 提供" },
 		{ key: "PersistentStore", label: "只使用 PersistentStore (BoxJS) 配置" },
@@ -245,6 +243,6 @@ export const args: ArgumentItem[] = [dispatcher, directions, rap, locationShift,
 export const argsFull: ArgumentItem[] = [countryCode, announcementsEnvironment, dispatcher, directions, rap, locationShift, map, satellite2D, satellite3D, traffic, poi, flyover, munin, road, earth, transit, storage, logLevel];
 
 export default defineConfig({
-	output,
+	output: { boxjs: output.boxjs, dts: { isExported: true, path: "./src/types.d.ts" } },
 	args: argsFull,
 });

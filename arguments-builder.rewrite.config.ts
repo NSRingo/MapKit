@@ -1,4 +1,4 @@
-import { defineConfig } from "@iringo/arguments-builder";
+import { defineConfig } from "@nsnanocat/arguments-builder";
 
 const endpoint = {
 	key: "endpoint",
@@ -19,7 +19,6 @@ export default defineConfig({
 			path: "./dist/iRingo.MapKit.Rewrite.sgmodule",
 			template: "./template/surge.rewrite.handlebars",
 			transformEgern: {
-				enable: true,
 				path: "./dist/iRingo.MapKit.Rewrite.yaml",
 			},
 		},
