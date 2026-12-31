@@ -6,12 +6,12 @@
 #!icon = {{@package 'icon'}}
 #!category = {{@package 'organizationName'}}
 #!date = {{now "yyyy-MM-dd HH:mm:ss"}}
-#!version = {{@package 'version'}}
+#!version = {{version}}
 
 [Rule]
 # 🗺️ Amap
 DOMAIN-SUFFIX,is.autonavi.com,DIRECT
-# 🗺️ Maps
+# 🗺️ MapKit
 DOMAIN,gspe11-2-cn-ssl.ls.apple.com,DIRECT
 DOMAIN,gspe12-cn-ssl.ls.apple.com,DIRECT
 DOMAIN,gspe19-cn-ssl.ls.apple.com,DIRECT
@@ -19,12 +19,17 @@ DOMAIN,gspe19-2-cn-ssl.ls.apple.com,DIRECT
 DOMAIN,gspe79-cn-ssl.ls.apple.com,DIRECT
 
 [Script]
+🗺️ MapKit.Config = type=http-request, pattern=^https:\/\/nsringo\.github\.io\/api\/MapKit(?:\?.*)?$, script-path=https://github.com/NSRingo/MapKit/releases/download/v{{version}}/config.bundle.js
+PreferencePanes.API = type=http-request, pattern=^https:\/\/nsringo\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$, requires-body=1, max-size=65536, script-path=https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js
 # 🗺️ Network Defaults
-🗺️ Maps.config.defaults.request = type=http-request, pattern=^https?:\/\/configuration\.ls\.apple\.com\/config\/defaults, script-path=https://github.com/NSRingo/GeoServices/releases/download/v{{@package 'version'}}/request.bundle.js, argument=
+🗺️ MapKit.config.defaults.request = type=http-request, pattern=^https?:\/\/configuration\.ls\.apple\.com\/config\/defaults, script-path=https://github.com/NSRingo/MapKit/releases/download/v{{version}}/request.bundle.js
+🗺️ MapKit.config.defaults.response = type=http-response, pattern=^https?:\/\/configuration\.ls\.apple\.com\/config\/defaults, requires-body=1, engine=webview, script-path=https://github.com/NSRingo/MapKit/releases/download/v{{version}}/response.bundle.js
 # 🗺️ Announcements
-🗺️ Maps.config.announcements.request = type=http-request, pattern=^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/config\/announcements, script-path=https://github.com/NSRingo/GeoServices/releases/download/v{{@package 'version'}}/request.bundle.js, argument=
+🗺️ MapKit.config.announcements.request = type=http-request, pattern=^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/config\/announcements, script-path=https://github.com/NSRingo/MapKit/releases/download/v{{version}}/request.bundle.js
+🗺️ MapKit.config.announcements.response = type=http-response, pattern=^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/config\/announcements, requires-body=1, binary-body-mode=1, engine=webview, script-path=https://github.com/NSRingo/MapKit/releases/download/v{{version}}/response.bundle.js
 # 🗺️ Resource Manifest
-🗺️ Maps.geo_manifest.dynamic.config.request = type=http-request, pattern=^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/geo_manifest\/dynamic\/config, script-path=https://github.com/NSRingo/GeoServices/releases/download/v{{@package 'version'}}/request.bundle.js, argument=
+🗺️ MapKit.geo_manifest.dynamic.config.request = type=http-request, pattern=^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/geo_manifest\/dynamic\/config, script-path=https://github.com/NSRingo/MapKit/releases/download/v{{version}}/request.bundle.js
+🗺️ MapKit.geo_manifest.dynamic.config.response = type=http-response, pattern=^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/geo_manifest\/dynamic\/config, requires-body=1, binary-body-mode=1, engine=webview, script-path=https://github.com/NSRingo/MapKit/releases/download/v{{version}}/response.bundle.js
 
 [MITM]
-hostname = %APPEND% configuration.ls.apple.com, gspe35-ssl.ls.apple.com
+hostname = %APPEND% configuration.ls.apple.com, gspe35-ssl.ls.apple.com, nsringo.github.io

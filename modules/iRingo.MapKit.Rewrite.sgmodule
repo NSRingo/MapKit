@@ -1,11 +1,11 @@
 #!name =  iRingo: 🗺️ MapKit (Rewrite)
 #!desc = 自定义 Maps app\n添加国际版功能\n自定义服务版本
 #!author = VirgilClyne[https://github.com/VirgilClyne]
-#!homepage = https://NSRingo.github.io/guide/GeoServices/maps
+#!homepage = https://NSRingo.github.io/guide/GeoServices/map-kit
 #!icon = https://developer.apple.com/assets/elements/icons/maps/maps-128x128.png
 #!category =  iRingo
-#!arguments = endpoint:mapkit.pages.dev
-#!arguments-desc = endpoint: [重写] 服务端点\n    ├ mapkit.pages.dev: 首选；直连；无需代理\n    ├ dev.mapkit.pages.dev: 开发版\n    └ mapkit.nanocat.cloud: Worker 版；需要代理
+#!arguments = endpoint:"mapkit.pages.dev"
+#!arguments-desc = endpoint: [重写] 服务端点\n    ├ mapkit.pages.dev: 首选；直连；无需代理\n    ├ dev.mapkit.pages.dev: 开发版\n    └ mapkit.nanocat.cloud: Worker 版；需要代理\n
 
 [Rule]
 # 🗺️ Amap

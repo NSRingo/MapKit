@@ -17,12 +17,12 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Download Build Artifact
-        uses: actions/download-artifact@v4
+      - name: Download artifact
+        uses: actions/download-artifact@v8
         with:
           name: artifact
-      - name: Publish GitHub Draft Release
-        uses: softprops/action-gh-release@v2
+      - name: Publish Draft
+        uses: softprops/action-gh-release@v3
         with:
           body_path: CHANGELOG.md
           token: ${{ secrets.GITHUB_TOKEN }}

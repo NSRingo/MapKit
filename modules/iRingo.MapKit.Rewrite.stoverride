@@ -5,7 +5,7 @@ desc: |-
   自定义服务版本
 author: |-
   VirgilClyne[https://github.com/VirgilClyne]
-homepage: "https://NSRingo.github.io/guide/GeoServices/maps"
+homepage: "https://NSRingo.github.io/guide/GeoServices/map-kit"
 icon: "https://developer.apple.com/assets/elements/icons/maps/maps-128x128.png"
 category: " iRingo"
 

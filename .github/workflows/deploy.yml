@@ -1,65 +1,40 @@
 name: Deploy
 on:
   push:
-    # Sequence of patterns matched against refs/heads
-    branches:
-      - dev
+    branches: [dev]
 
 permissions:
   actions: read
   contents: read
 
+concurrency:
+  group: mapkit-dev
+  cancel-in-progress: true
+
 jobs:
-  debug:
+  dev:
     uses: ./.github/workflows/dev.yml
     secrets: inherit
   deploy:
-    needs: debug
+    needs: dev
     runs-on: ubuntu-latest
     steps:
-      - name: Download Build Artifact
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: artifact
-      - name: Deploy Request Bundle to Gist
-        uses: exuanbo/actions-deploy-gist@main
-        with:
-          token: ${{ secrets.GIST_TOKEN }}
-          gist_id: b7524906119fa250bc933cc9a08e939a
-          gist_description: " iRingo: 🗺️ Maps β"
-          file_path: dist/request.dev.bundle.js
-      - name: Deploy Response Bundle to Gist
-        uses: exuanbo/actions-deploy-gist@main
-        with:
-          token: ${{ secrets.GIST_TOKEN }}
-          gist_id: b7524906119fa250bc933cc9a08e939a
-          gist_description: " iRingo: 🗺️ Maps β"
-          file_path: dist/response.dev.bundle.js
-      - name: Deploy Surge Module to Gist
-        uses: exuanbo/actions-deploy-gist@main
-        with:
-          token: ${{ secrets.GIST_TOKEN }}
-          gist_id: b7524906119fa250bc933cc9a08e939a
-          gist_description: " iRingo: 🗺️ Maps β"
-          file_path: dist/iRingo.MapKit.dev.sgmodule
-      - name: Deploy Loon Plugin to Gist
-        uses: exuanbo/actions-deploy-gist@main
-        with:
-          token: ${{ secrets.GIST_TOKEN }}
-          gist_id: b7524906119fa250bc933cc9a08e939a
-          gist_description: " iRingo: 🗺️ Maps β"
-          file_path: dist/iRingo.MapKit.dev.plugin
-      - name: Deploy Quantumult X Snippet to Gist
-        uses: exuanbo/actions-deploy-gist@main
-        with:
-          token: ${{ secrets.GIST_TOKEN }}
-          gist_id: b7524906119fa250bc933cc9a08e939a
-          gist_description: " iRingo: 🗺️ Maps β"
-          file_path: dist/iRingo.MapKit.dev.snippet
-      - name: Deploy Stash Override to Gist
-        uses: exuanbo/actions-deploy-gist@main
-        with:
-          token: ${{ secrets.GIST_TOKEN }}
-          gist_id: b7524906119fa250bc933cc9a08e939a
-          gist_description: " iRingo: 🗺️ Maps β"
-          file_path: dist/iRingo.MapKit.dev.stoverride
+      - name: Publish scripts, settings and modules together
+        env:
+          GH_TOKEN: ${{ secrets.GIST_TOKEN }}
+          GIST: b7524906119fa250bc933cc9a08e939a
+        run: |
+          gh api "gists/$GIST" --jq '.files | keys' > current.json
+          node --input-type=module <<'JS'
+          import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+          const files = Object.fromEntries(readdirSync("dist").map(name => [name, { content: readFileSync(`dist/${name}`, "utf8") }]));
+          const current = JSON.parse(readFileSync("current.json", "utf8"));
+          for (const name of ["iRingo.MapKit.dev.plugin"]) {
+            if (current.includes(name)) files[name] = null;
+          }
+          writeFileSync("gist-update.json", JSON.stringify({ description: " iRingo: 🗺️ MapKit β", files }));
+          JS
+          gh api --method PATCH "gists/$GIST" --input gist-update.json --silent

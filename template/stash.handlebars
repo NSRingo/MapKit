@@ -12,12 +12,12 @@ homepage: "{{@package 'homepage'}}"
 icon: "{{@package 'icon'}}"
 category: "{{@package 'organizationName'}}"
 date: "{{now "yyyy-MM-dd HH:mm:ss"}}"
-version: "{{@package 'version'}}"
+version: "{{version}}"
 
 rules:
   # 🗺️ Amap
   - DOMAIN-SUFFIX,is.autonavi.com,DIRECT
-  # 🗺️ Maps
+  # 🗺️ MapKit
   - DOMAIN,gspe11-2-cn-ssl.ls.apple.com,DIRECT
   - DOMAIN,gspe12-cn-ssl.ls.apple.com,DIRECT
   - DOMAIN,gspe19-cn-ssl.ls.apple.com,DIRECT
@@ -26,43 +26,59 @@ rules:
 
 http:
   mitm:
+    - "nsringo.github.io"
     - "configuration.ls.apple.com"
     - "gspe35-ssl.ls.apple.com"
   script:
+    - match: ^https:\/\/nsringo\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$
+      name: PreferencePanes.API
+      type: request
+      require-body: true
+      max-size: 65536
+    - match: ^https:\/\/nsringo\.github\.io\/api\/MapKit(?:\?.*)?$
+      name: 🗺️ MapKit.Config
+      type: request
+      require-body: false
     - match: ^https?:\/\/configuration\.ls\.apple\.com\/config\/defaults
-      name: GeoServices.request
+      name: MapKit.request
       type: request
       argument:
     - match: ^https?:\/\/configuration\.ls\.apple\.com\/config\/defaults
-      name: GeoServices.response
+      name: MapKit.response
       type: response
       require-body: true
       argument:
     - match: ^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/config\/announcements
-      name: GeoServices.request
+      name: MapKit.request
       type: request
       argument:
     - match: ^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/config\/announcements
-      name: GeoServices.response
+      name: MapKit.response
       type: response
       require-body: true
       binary-mode: true
       argument:
     - match: ^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/geo_manifest\/dynamic\/config
-      name: GeoServices.request
+      name: MapKit.request
       type: request
       argument:
     - match: ^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/geo_manifest\/dynamic\/config
-      name: GeoServices.response
+      name: MapKit.response
       type: response
       require-body: true
       binary-mode: true
       argument:
 
 script-providers:
-  GeoServices.request:
-    url: https://github.com/NSRingo/GeoServices/releases/download/v{{@package 'version'}}/request.bundle.js
+  PreferencePanes.API:
+    url: https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js
     interval: 86400
-  GeoServices.response:
-    url: https://github.com/NSRingo/GeoServices/releases/download/v{{@package 'version'}}/response.bundle.js
+  🗺️ MapKit.Config:
+    url: https://github.com/NSRingo/MapKit/releases/download/v{{version}}/config.bundle.js
+    interval: 86400
+  MapKit.request:
+    url: https://github.com/NSRingo/MapKit/releases/download/v{{version}}/request.bundle.js
+    interval: 86400
+  MapKit.response:
+    url: https://github.com/NSRingo/MapKit/releases/download/v{{version}}/response.bundle.js
     interval: 86400

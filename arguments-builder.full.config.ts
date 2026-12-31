@@ -1,29 +1,4 @@
-import { type ArgumentItem, defineConfig } from "@nsnanocat/arguments-builder";
-export const output = {
-	surge: {
-		path: "./dist/iRingo.MapKit.sgmodule",
-		transformEgern: {
-			path: "./dist/iRingo.MapKit.yaml",
-		},
-	},
-	loon: {
-		path: "./dist/iRingo.MapKit.plugin",
-	},
-	customItems: [
-		{
-			path: "./dist/iRingo.MapKit.snippet",
-			template: "./template/quantumultx.handlebars",
-		},
-		{
-			path: "./dist/iRingo.MapKit.stoverride",
-			template: "./template/stash.handlebars",
-		},
-	],
-	boxjs: {
-		path: "./template/boxjs.settings.json",
-		scope: "@iRingo.MapKit.Settings",
-	},
-};
+import type { ArgumentItem } from "@nsnanocat/arguments-builder";
 
 const countryCode: ArgumentItem = {
 	defaultValue: "US",
@@ -211,12 +186,12 @@ const transit: ArgumentItem = {
 const storage: ArgumentItem = {
 	key: "Storage",
 	name: "[储存] 配置类型",
-	defaultValue: "Argument",
+	defaultValue: "PersistentStore",
 	type: "string",
 	exclude: ["boxjs", "preferences"],
 	options: [
-		{ key: "Argument", label: "优先使用模块参数，缺少的设置由 PersistentStore (BoxJS) 提供" },
-		{ key: "PersistentStore", label: "只使用 PersistentStore (BoxJS) 配置" },
+		{ key: "Argument", label: "优先使用模块参数，缺少的设置由持久化存储提供" },
+		{ key: "PersistentStore", label: "优先使用持久化存储（偏好面板或 BoxJs）" },
 		{ key: "database", label: "只使用脚本内置默认配置" },
 	],
 	description: "选择运行时读取模块参数、PersistentStore 或内置数据库的方式。",
@@ -242,7 +217,14 @@ export const args: ArgumentItem[] = [dispatcher, directions, rap, locationShift,
 
 export const argsFull: ArgumentItem[] = [countryCode, announcementsEnvironment, dispatcher, directions, rap, locationShift, map, satellite2D, satellite3D, traffic, poi, flyover, munin, road, earth, transit, storage, logLevel];
 
-export default defineConfig({
-	output: { boxjs: output.boxjs, dts: { isExported: true, path: "./src/types.d.ts" } },
-	args: argsFull,
-});
+export const endpoint: ArgumentItem = {
+	key: "endpoint",
+	name: "[重写] 服务端点",
+	defaultValue: "mapkit.pages.dev",
+	type: "string",
+	options: [
+		{ key: "mapkit.pages.dev", label: "首选；直连；无需代理" },
+		{ key: "dev.mapkit.pages.dev", label: "开发版" },
+		{ key: "mapkit.nanocat.cloud", label: "Worker 版；需要代理" },
+	],
+};

@@ -6,12 +6,12 @@
 #!icon = {{@package 'icon'}}
 #!category = {{@package 'organizationName'}}
 #!date = {{now "yyyy-MM-dd HH:mm:ss"}}
-#!version = {{@package 'version'}}
+#!version = {{version}}
 
 #[filter_local]
 # 🗺️ Amap
 host-suffix, is.autonavi.com, direct
-# 🗺️ Maps
+# 🗺️ MapKit
 host, gspe11-2-cn-ssl.ls.apple.com, direct
 host, gspe12-cn-ssl.ls.apple.com, direct
 host, gspe19-cn-ssl.ls.apple.com, direct
@@ -19,15 +19,17 @@ host, gspe19-2-cn-ssl.ls.apple.com, direct
 host, gspe79-cn-ssl.ls.apple.com, direct
 
 #[rewrite_local]
+^https:\/\/nsringo\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$ url script-analyze-echo-response https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js
+^https:\/\/nsringo\.github\.io\/api\/MapKit(?:\?.*)?$ url echo-response application/json\r\nX-PreferencePanes-Version: {{version}} echo-response https://github.com/NSRingo/MapKit/releases/download/v{{version}}/iRingo.MapKit.PreferencePanes.json
 # 🗺️ Network Defaults
-^https?:\/\/configuration\.ls\.apple\.com\/config\/defaults url script-request-header https://github.com/NSRingo/GeoServices/releases/download/v{{@package 'version'}}/request.bundle.js
-^https?:\/\/configuration\.ls\.apple\.com\/config\/defaults url script-response-body https://github.com/NSRingo/GeoServices/releases/download/v{{@package 'version'}}/response.bundle.js
+^https?:\/\/configuration\.ls\.apple\.com\/config\/defaults url script-request-header https://github.com/NSRingo/MapKit/releases/download/v{{version}}/request.bundle.js
+^https?:\/\/configuration\.ls\.apple\.com\/config\/defaults url script-response-body https://github.com/NSRingo/MapKit/releases/download/v{{version}}/response.bundle.js
 # 🗺️ Announcements
-^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/config\/announcements url script-request-header https://github.com/NSRingo/GeoServices/releases/download/v{{@package 'version'}}/request.bundle.js
-^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/config\/announcements url script-response-body https://github.com/NSRingo/GeoServices/releases/download/v{{@package 'version'}}/response.bundle.js
+^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/config\/announcements url script-request-header https://github.com/NSRingo/MapKit/releases/download/v{{version}}/request.bundle.js
+^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/config\/announcements url script-response-body https://github.com/NSRingo/MapKit/releases/download/v{{version}}/response.bundle.js
 # 🗺️ Resource Manifest
-^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/geo_manifest\/dynamic\/config url script-request-header https://github.com/NSRingo/GeoServices/releases/download/v{{@package 'version'}}/request.bundle.js
-^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/geo_manifest\/dynamic\/config url script-response-body https://github.com/NSRingo/GeoServices/releases/download/v{{@package 'version'}}/response.bundle.js
+^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/geo_manifest\/dynamic\/config url script-request-header https://github.com/NSRingo/MapKit/releases/download/v{{version}}/request.bundle.js
+^https?:\/\/gspe35-ssl\.ls\.apple\.(com|cn)\/geo_manifest\/dynamic\/config url script-response-body https://github.com/NSRingo/MapKit/releases/download/v{{version}}/response.bundle.js
 
 #[mitm]
-hostname = configuration.ls.apple.com, gspe35-ssl.ls.apple.com
+hostname = configuration.ls.apple.com, gspe35-ssl.ls.apple.com, nsringo.github.io

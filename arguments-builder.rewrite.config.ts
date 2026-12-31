@@ -1,16 +1,5 @@
 import { defineConfig } from "@nsnanocat/arguments-builder";
-
-const endpoint = {
-	key: "endpoint",
-	name: "[重写] 服务端点",
-	defaultValue: "mapkit.pages.dev",
-	type: "string" as const,
-	options: [
-		{ key: "mapkit.pages.dev", label: "首选；直连；无需代理" },
-		{ key: "dev.mapkit.pages.dev", label: "开发版" },
-		{ key: "mapkit.nanocat.cloud", label: "Worker 版；需要代理" },
-	],
-};
+import { endpoint } from "./arguments-builder.full.config.ts";
 
 export default defineConfig({
 	args: [endpoint],
